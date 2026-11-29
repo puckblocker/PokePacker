@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import SendMessage from "./SendMessage";
 
 function SupportTickets() {
     const [tickets, setTickets] = useState([]);
     const [error, setError] = useState("");
+    const [messaging, setMessaging] = useState(null);
 
     useEffect(() => {
         loadTickets();
@@ -88,11 +90,32 @@ function SupportTickets() {
                                         <button onClick={() => closeTickets(ticket.id)}>Close</button>
                                     </td>
                                 }
+                                <td>
+                                    <button
+                                        type="button"
+                                        onClick={() =>
+                                            setMessaging(ticket.account_id)
+                                        }
+                                    >
+                                        Send Message      
+                                    </button>
+                                </td>
                             </tr>
                         ))}
                     </tbody>
                 </table>
+
             )}
+
+            {messaging !== null && (
+                    <SendMessage
+                        ticketUser={messaging}
+                        onClose={() => setMessaging(null)}
+                        onSaved={(updated) => {
+                            setMessaging(null);
+                        }}
+                    />
+                )}
         </div>
     );
 

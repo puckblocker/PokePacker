@@ -15,7 +15,7 @@ router.get('/showTickets', verifyToken, async (req, res) => {
 
     try {
         const result = await pool.query(
-            `SELECT s.id, s.subject, s.description, s.status, s.created_at, a.username
+            `SELECT s.id, s.account_id, s.subject, s.description, s.status, s.created_at, a.username
             FROM support_tickets s
             JOIN account a ON a.id = s.account_id
             ORDER BY created_at DESC`

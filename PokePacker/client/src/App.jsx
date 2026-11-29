@@ -13,6 +13,7 @@ import Cart from "./Cart";
 import AccountManagement from "./AccountManagement";
 import SupportTickets from "./Admin/SupportTickets.jsx";
 import CreateTicket from "./CreateTicket.jsx";
+import UserMessages from "./UserMessages.jsx";
 
 function App() {
   return (
@@ -37,6 +38,9 @@ function App() {
           <Route path="/admin/support-tickets" element={<SupportTickets />} />
           <Route path="/buyer/create-ticket" element={<CreateTicket />} />
           <Route path="/seller/create-ticket" element={<CreateTicket />} />
+
+          <Route path="/seller/messages" element={<UserMessages />} />
+          <Route path="/buyer/messages" element={<UserMessages />} />
 
         </Routes>
       </BrowserRouter>

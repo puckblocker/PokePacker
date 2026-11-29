@@ -101,3 +101,11 @@ CREATE TABLE seller_requests (
     created_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     reviewed_at TIMESTAMP
 );
+
+CREATE TABLE messages (
+    id          SERIAL PRIMARY KEY,
+    sender_id   INTEGER NOT NULL REFERENCES account(id),
+    receiver_id   INTEGER NOT NULL REFERENCES account(id),
+    description VARCHAR(300) NOT NULL,
+    created_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

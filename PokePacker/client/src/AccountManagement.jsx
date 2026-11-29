@@ -151,6 +151,12 @@ function AccountManagement() {
                     </Link>
                 )}
 
+                {localStorage.getItem("packer_type") === 'seller' && (
+                    <Link to="/seller/messages">
+                        <button>View Admin Messages</button>
+                    </Link>
+                )}
+
                 {localStorage.getItem('packer_type') === "buyer" && (
                     <Link to="/buyer/create-ticket">
                         <button>Support Ticket</button>
@@ -161,7 +167,13 @@ function AccountManagement() {
                     <Link to="/buyer/home">
                         <button>Back to Home</button>
                     </Link>
-                )}      
+                )}
+
+                {localStorage.getItem("packer_type") === 'buyer' && (
+                    <Link to="/buyer/messages">
+                        <button>View Admin Messages</button>
+                    </Link>
+                )}   
             </section>
 
             <section>
