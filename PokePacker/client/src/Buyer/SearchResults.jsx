@@ -35,21 +35,22 @@ function SearchResults() {
   }, [query]);
 
   return (
-    <div>
+    <div className="buyer-page">
       <h1> Results for: {query}</h1>
-      {results.map((item) => (
-        <li key={item.id}>
-          <button onClick={() => navigate(`/item/${item.id}`)}>
-            <strong>
-              {item.listing_name} - ${item.price}
-            </strong>
-            <img
-              src={`${import.meta.env.VITE_API_URL}/media${item.image}`}
-              style={{ maxWidth: "150px" }}
-            />
-          </button>
-        </li>
-      ))}
+      <ul className="results-grid">
+        {results.map((item) => (
+          <li key={item.id}>
+            <button className="result-card" onClick={() => navigate(`/item/${item.id}`)}>
+              <img
+                src={`${import.meta.env.VITE_API_URL}/media${item.image}`}
+                style={{ maxWidth: "150px" }}
+              />
+            <strong>{item.listing_name}</strong>
+            <span className="result-price">${item.price}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

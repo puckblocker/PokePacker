@@ -1,5 +1,6 @@
 import {useState} from "react";
 import {Link} from "react-router-dom";
+import './account.css'
 
 function CreateTicket() {
     const [form, setForm] = useState({
@@ -54,43 +55,54 @@ function CreateTicket() {
     }
 
     return (
-        <div>
+        <div className="account-page">
+            <div className="account-navbar navbar-start">
+                {localStorage.getItem("packer_type") === 'buyer' && (
+                    <Link to="/buyer/home">
+                        <button className="btn-secondary">Back to Home</button>
+                    </Link>
+                )}
+
+                {localStorage.getItem("packer_type") === 'seller' && (
+                    <Link to="/seller/home">
+                        <button className="btn-secondary">Back to Home</button>
+                    </Link>
+                )}
+            </div>
+
             <h1>Create Support Ticket</h1>
-            <form onSubmit={sendTicket}>
-                <section>
-                    <strong>Subject:</strong> <br />
+
+            <form classname="form-card listing-form ticket-form" onSubmit={sendTicket}>
+                <div className="field">
+                    <label htmlFor="subject">Subject</label>
                     <input
+                        id="subject"
                         type="text"
                         name="subject"
                         value={form.subject}
                         onChange={handleChange}
                         required
                     />
-                </section>
+                </div>
 
-                <section>
+                <div>
+                    <label htmlFor="description">Description</label>
                     <strong>Description:</strong> <br />
                     <textarea
+                        id="description"
                         name="description"
                         value={form.description}
                         onChange={handleChange}
                         required
                     />
-                </section>
-                <button type="submit">Create Ticket</button>
-            </form>
-            {error && <p style={{ color: "red" }}>{error}</p>}
-                {localStorage.getItem("packer_type") === 'buyer' && (
-                    <Link to="/buyer/home">
-                        <button>Back to Home</button>
-                    </Link>
-                )}
+                </div>
 
-                {localStorage.getItem("packer_type") === 'seller' && (
-                    <Link to="/seller/home">
-                        <button>Back to Home</button>
-                    </Link>
-                )}
+                {error && <p role="alert" className="form-error">{error}</p>}
+
+                <div className="form-actions">
+                    <button type="submit">Create ticket</button>
+                </div>
+            </form>
         </div>
     );
 }

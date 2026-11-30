@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import './Buyer/buyer.css'
 
 // HELPER FUNCTION FOR FORM INPUT
 function FormInput({
@@ -189,105 +190,95 @@ function Cart() {
 
   //UI
   return (
-    <div style={{ padding: "24px", maxWidth: "1100px", margin: "0 auto" }}>
-      <Link to="/buyer/home">
-        <button>Back to Homepage</button>
-      </Link>
+    <div className="buyer-page">
+      <div className="buyer-navbar navbar-start">
+        <Link to="/buyer/home">
+          <button>Back to Homepage</button>
+        </Link>
+      </div>
+
       <h1>My Cart</h1>
-      {error && <p style={{ color: "red" }}>{error}</p>}
-      {message && <p style={{ color: "green" }}>{message}</p>}
-      {cartItems.length === 0 && !error ? (
-        <p>Your cart is empty.</p>
-      ) : (
-        <table
-          style={{
-            width: "100%",
-            borderCollapse: "collapse",
-            textAlign: "left",
-          }}
-        >
-          <thead>
-            <tr style={{ backgroundColor: "#f0f0f0" }}>
-              <th style={{ padding: "12px", borderBottom: "1px solid #ddd" }}>
-                Item
-              </th>
-              <th style={{ padding: "12px", borderBottom: "1px solid #ddd" }}>
-                Price
-              </th>
-              <th style={{ padding: "12px", borderBottom: "1px solid #ddd" }}>
-                Quantity
-              </th>
-              <th style={{ padding: "12px", borderBottom: "1px solid #ddd" }}>
-                Subtotal
-              </th>
-              <th style={{ padding: "12px", borderBottom: "1px solid #ddd" }}>
-                Actions
-              </th>
-            </tr>
-          </thead>
 
-          <tbody>
-            {cartItems.map((item) => (
-              <tr key={item.listing_id}>
-                <td style={{ padding: "12px", borderBottom: "1px solid #ddd" }}>
-                  <strong>{item.listing_name}</strong>
-                  <p>{item.description}</p>
-                </td>
-                <td style={{ padding: "12px", borderBottom: "1px solid #ddd" }}>
-                  ${Number(item.price).toFixed(2)}
-                </td>
-                <td style={{ padding: "12px", borderBottom: "1px solid #ddd" }}>
-                  <button
-                    onClick={() =>
-                      updateQuantity(item.listing_id, item.cart_quantity - 1)
-                    }
-                    disabled={item.cart_quantity <= 1}
-                  >
-                    -
-                  </button>
-                  <span style={{ margin: "0 12px" }}>{item.cart_quantity}</span>
+      {error && <p className="notice notice-error" role="alert">{error}</p>}
+      {message && <p className="notice" role="status">{message}</p>}
 
-                  <button
-                    onClick={() =>
-                      updateQuantity(item.listing_id, item.cart_quantity + 1)
-                    }
-                    disabled={item.cart_quantity >= item.available_quantity}
-                  >
-                    +
-                  </button>
-                </td>
-                <td style={{ padding: "12px", borderBottom: "1px solid #ddd" }}>
-                  ${(Number(item.price) * item.cart_quantity).toFixed(2)}
-                </td>
-
-                <td style={{ padding: "12px", borderBottom: "1px solid #ddd" }}>
-                  <button
-                    onClick={() => removeItem(item.listing_id)}
-                    style={{
-                      backgroundColor: "#c0392b",
-                      color: "white",
-                      border: "none",
-                      padding: "8px 12px",
-                      borderRadius: "4px",
-                      cursor: "pointer",
-                    }}
-                  >
-                    Remove
-                  </button>
-                </td>
+      {cartItems.length > 0 ? (
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+                <th>Actions</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+
+            <tbody>
+              {cartItems.map((item) => (
+                <tr key={item.listing_id}>
+                  <td>
+                    <strong>{item.listing_name}</strong>
+                    <p>{item.description}</p>
+                  </td>
+                  <td className="price">${Number(item.price).toFixed(2)}</td>
+                  <td>
+                    <div className="qty-stepper">
+                      <button
+                      type="button"
+                      aria-label="Decrease quantity"
+                        onClick={() =>
+                          updateQuantity(item.listing_id, item.cart_quantity - 1)
+                        }
+                        disabled={item.cart_quantity <= 1}
+                      >
+                        -
+                      </button>
+                      <span>{item.cart_quantity}</span>
+
+                      <button
+                        type="button"
+                        aria-label="Increase quantity"
+                        onClick={() =>
+                          updateQuantity(item.listing_id, item.cart_quantity + 1)
+                        }
+                        disabled={item.cart_quantity >= item.available_quantity}
+                      >
+                        +
+                      </button>
+                    </div>
+                  </td>
+                  <td className="price">
+                    ${(Number(item.price) * item.cart_quantity).toFixed(2)}
+                  </td>
+
+                  <td className="row-actions">
+                    <button
+                      onClick={() => removeItem(item.listing_id)}
+                    >
+                      Remove
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        !error && <p className="empty-note">Your cart is empty</p>
       )}
-      <h2 style={{ textAlign: "right", marginTop: "24px" }}>
-        Cart Total: ${total.toFixed(2)}
-      </h2>
-      <button onClick={() => setShowCheckout(!showCheckout)}>
-        {showCheckout ? "Close Checkout" : "Proceed To Checkout"}
-      </button>
+      
+
+      <h2 className="cart-total">Cart Total: ${total.toFixed(2)}</h2>
+      <div className="cart-actions">
+        <button typer="button" onClick={() => setShowCheckout(!showCheckout)}>
+          {showCheckout ? "Close Checkout" : "Proceed To Checkout"}
+        </button>
+      </div>
+
       {showCheckout && (
-        <form onSubmit={checkout}>
+        <form className="form-card listing-form checkout-form" onSubmit={checkout}>
           <h2>Card Information</h2>
           <FormInput
             label="*Name on Card"
@@ -306,38 +297,41 @@ function Cart() {
             onChange={handleChange}
             required
           />
-          <FormInput
-            label="*Expiration Month"
-            name="expMonth"
-            type="tel"
-            maxLength="2"
-            minLength="2"
-            placeholder="MM"
-            value={formData.expMonth}
-            onChange={handleChange}
-            required
-          />
-          <FormInput
-            label="*Expiration Year"
-            name="expYear"
-            type="tel"
-            maxLength="2"
-            minLength="2"
-            placeholder="YY"
-            value={formData.expYear}
-            onChange={handleChange}
-            required
-          />
-          <FormInput
-            label="*Security Code"
-            name="code"
-            type="tel"
-            maxLength="3"
-            minLength="3"
-            value={formData.code}
-            onChange={handleChange}
-            required
-          />
+          <div className="field-row">
+            <FormInput
+              label="*Expiration Month"
+              name="expMonth"
+              type="tel"
+              maxLength="2"
+              minLength="2"
+              placeholder="MM"
+              value={formData.expMonth}
+              onChange={handleChange}
+              required
+            />
+            <FormInput
+              label="*Expiration Year"
+              name="expYear"
+              type="tel"
+              maxLength="2"
+              minLength="2"
+              placeholder="YY"
+              value={formData.expYear}
+              onChange={handleChange}
+              required
+            />
+            <FormInput
+              label="*Security Code"
+              name="code"
+              type="tel"
+              maxLength="3"
+              minLength="3"
+              value={formData.code}
+              onChange={handleChange}
+              required
+            />
+          </div>
+          
           <h2> Shipping Information </h2>
           <FormInput
             label="*Country"
@@ -360,33 +354,38 @@ function Cart() {
             onChange={handleChange}
             required
           />
-          <FormInput
-            label="*City"
-            name="city"
-            value={formData.city}
-            onChange={handleChange}
-            required
-          />
-          <FormInput
-            label="*State"
-            name="state"
-            value={formData.state}
-            onChange={handleChange}
-            required
-          />
-          <FormInput
-            label="*Zip Code / Postal Code"
-            name="zipCode"
-            type="tel"
-            maxLength="5"
-            minLength="5"
-            value={formData.zipCode}
-            onChange={handleChange}
-            required
-          />
-          <button onClick={checkout} disabled={cartItems.length === 0}>
-            Checkout
-          </button>
+          <div className="field-row">
+            <FormInput
+              label="*City"
+              name="city"
+              value={formData.city}
+              onChange={handleChange}
+              required
+            />
+            <FormInput
+              label="*State"
+              name="state"
+              value={formData.state}
+              onChange={handleChange}
+              required
+            />
+            <FormInput
+              label="*Zip Code / Postal Code"
+              name="zipCode"
+              type="tel"
+              maxLength="5"
+              minLength="5"
+              value={formData.zipCode}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="form-actions">
+            <button onClick={checkout} disabled={cartItems.length === 0}>
+              Checkout
+            </button>
+          </div>
         </form>
       )}
     </div>

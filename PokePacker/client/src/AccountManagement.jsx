@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import CreateReview from './Buyer/CreateReview.jsx';
 import {useNavigate, Link } from "react-router-dom";
+import './account.css';
 
 
 const cellStyle = {
@@ -135,176 +136,172 @@ function AccountManagement() {
 
     //UI 
     return (
-        <div>
-            <h1>Account Management</h1>
-
-            <section>
+        <div className="account-page">
+            <div className="account-navbar navbar-start">
                 {localStorage.getItem('packer_type') === "seller" && (
-                    <Link to="/seller/create-ticket">
-                        <button>Support Ticket</button>
+                    <Link to="/seller/home">
+                        <button className="btn-secondary">Back to Home</button>
                     </Link>
                 )}
-                        
-                {localStorage.getItem("packer_type") === 'seller' && (
-                    <Link to="/seller/home">
-                        <button>Back to Home</button>
+
+                {localStorage.getItem('packer_type') === "buyer" && (
+                    <Link to="/buyer/home">
+                        <button className="btn-secondary">Back to Home</button>
+                    </Link>
+                )}
+
+                {localStorage.getItem('packer_type') === "seller" && (
+                    <Link to="/seller/create-ticket">
+                        <button className="btn-secondary">Support Ticket</button>
                     </Link>
                 )}
 
                 {localStorage.getItem('packer_type') === "buyer" && (
                     <Link to="/buyer/create-ticket">
-                        <button>Support Ticket</button>
+                        <button className="btn-secondary">Support Ticket</button>
                     </Link>
                 )}
+            </div>
 
-                {localStorage.getItem("packer_type") === 'buyer' && (
-                    <Link to="/buyer/home">
-                        <button>Back to Home</button>
-                    </Link>
-                )}      
-            </section>
+            <h1>Account Management</h1>
+
+            {message && <p className="notice" role="status">{message}</p>}
+            {error && <p className="notice notice-error" role="alert">{error}</p>}
 
             <section>
-            <h2>Change Username</h2>
-            <form onSubmit={handleUsernameChange}>
-                <input
-                    type="text"
-                    placeholder="Enter new username"
-                    value={username}
-                    onChange={(event) => setUsername(event.target.value)}
-                    maxLength={15}
-                    required
+                <h2>Change Username</h2>
+                <form className="inline-form" onSubmit={handleUsernameChange}>
+                    <input
+                        type="text"
+                        placeholder="Enter new username"
+                        value={username}
+                        onChange={(event) => setUsername(event.target.value)}
+                        maxLength={15}
+                        required
+                    />
+                    <button type="submit">Update Username</button>
+                </form>
+            </section>
+                
+            <section>
+                <h2>Change Password</h2>
+                <form className="inline-form" onSubmit={handlePasswordChange}>
+                    <input
+                        type="password"
+                        placeholder="Current password"
+                        aria-label="Current password"
+                        value={currentPassword}
+                        onChange={(event) => setCurrentPassword(event.target.value)}
+                        required
+                    />
+                    <input
+                        type="password"
+                        placeholder="New password"
+                        aria-label="New password"
+                        value={newPassword}
+                        onChange={(event) => setNewPassword(event.target.value)}
+                        required
+                    />
+                    <button type="submit">Update Password</button>
+                </form>
+            </section>
+            
+            <section>
+                <h2>Purchase History</h2>
+                <button type="button" onClick={loadPurchaseHistory}>
+                    View Purchase History
+                </button>
+
+                {historyError && (
+                    <p className="notice notice-error" role="alert">{historyError}</p>
+                )}
+
+                {showHistory && (
+                    <div>
+                        {purchaseHistory.length === 0 && !historyError ? (
+                            <p className="empty-note">No purchase history yet.</p>
+                        ) : (
+                            purchaseHistory.map((order) => (
+                                <article className="order" key={order.orderId}>
+                                    <div className="order-head">
+                                        <h3>Order #{order.orderId}</h3>
+                                        <span className='badge'>{order.status}</span>
+                                    </div>
+
+                                    <p className="order-date">
+                                        {new Date(order.date).toLocaleString()}
+                                    </p>
+
+                                    <div className='table-wrap'>
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th>Item</th>
+                                                    <th>Quantity</th>
+                                                    <th>Price</th>
+                                                    <th>Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {order.items.map((item, index) => (
+                                                    <tr key={item.orderItemId ?? index}>
+                                                        <td>{item.listingName}</td>
+                                                        <td>{item.quantity}</td>
+                                                        <td>${Number(item.price).toFixed(2)}</td>
+                                                        <td className="row-actions">
+                                                            <button
+                                                                type="button"
+                                                                className="btn-small btdn-reject"
+                                                                onClick={() =>
+                                                                    handleRefundRequest(item.orderItemId)
+                                                                }
+                                                            >
+                                                                Request Refund
+                                                            </button>
+                                                            <button 
+                                                                type="button" 
+                                                                className="btn-small"
+                                                                onClick={() => 
+                                                                    setReviewing(item.listingId)
+                                                                }
+                                                            >
+                                                                Leave Review
+                                                            </button>
+                                                            <button 
+                                                                type='button'
+                                                                className='btn-small btn-secondary'
+                                                                onClick={() => navigate(`/item/${item.listingId}`)}
+                                                            >
+                                                                View Item
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+                                                ))}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p className="order-total">
+                                        Order Total: ${Number(order.total).toFixed(2)}
+                                    </p>  
+                                </article>
+                            ))
+                        )}
+                    </div>
+                )}
+            </section>
+
+            {reviewing !== null && (
+                <CreateReview 
+                    listingId={reviewing}
+                    onClose={() => setReviewing(null)}
+                    onSaved={(updated) => {
+                        setMessage('Review submitted successfully.');
+                        setReviewing(null);
+                    }}
                 />
-                <button type="submit">Update Username</button>
-            </form>
-            {message && <p>{message}</p>}
-            {error && <p>{error}</p>}
-            </section>
-            <section>
-            <section>
-            <h2>Change Password</h2>
-            <form onSubmit={handlePasswordChange}>
-                <input
-                    type="password"
-                    placeholder="Current password"
-                    value={currentPassword}
-                    onChange={(event) => setCurrentPassword(event.target.value)}
-                    required
-                />
-                <input
-                    type="password"
-                    placeholder="New password"
-                    value={newPassword}
-                    onChange={(event) => setNewPassword(event.target.value)}
-                    required
-                />
-                <button type="submit">Update Password</button>
-            </form>
-            </section>
-            </section>
-            <section>
-            <h2>Purchase History</h2>
-           <button type="button" onClick={loadPurchaseHistory}>
-    View Purchase History
-</button>
-
-{historyError && <p>{historyError}</p>}
-
-{showHistory && (
-    <div>
-        {purchaseHistory.length === 0 && !historyError ? (
-            <p>No purchase history yet.</p>
-        ) : (
-            purchaseHistory.map((order) => (
-                <div key={order.orderId} style={{ marginBottom: '30px' }}>
-                    <h3>Order #{order.orderId}</h3>
-
-                    <p>
-                        <strong>Date:</strong>{' '}
-                        {new Date(order.date).toLocaleString()}
-                    </p>
-
-                    <p>
-                        <strong>Status:</strong> {order.status}
-                    </p>
-
-                    <table
-                        style={{
-                            width: '100%',
-                            borderCollapse: 'collapse',
-                            marginBottom: '15px'
-                        }}
-                    >
-                        <thead>
-                            <tr>
-                                <th style={cellStyle}>Item</th>
-                                <th style={cellStyle}>Quantity</th>
-                                <th style={cellStyle}>Price</th>
-                                <th style={cellStyle}>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {order.items.map((item, index) => (
-                                <tr key={item.orderItemId ?? index}>
-                                    <td style={cellStyle}>
-                                        {item.listingName}
-                                    </td>
-
-                                    <td style={cellStyle}>
-                                        {item.quantity}
-                                    </td>
-                                    <td style={cellStyle}>
-                                        ${Number(item.price).toFixed(2)}
-                                    </td>
-                                    <td style={cellStyle}>
-                                        <button
-                                            type="button"
-                                            onClick={() =>
-                                                handleRefundRequest(item.orderItemId)
-                                            }
-                                        >
-                                            Request Refund
-                                        </button>
-                                        <button 
-                                            type="button" 
-                                            onClick={() => 
-                                                setReviewing(item.listingId)
-                                            }
-                                        >
-                                            Leave Review
-                                        </button>
-                                        <button onClick={() => navigate(`/item/${item.listingId}`)}>
-                                            View Item
-                                        </button>
-                                    </td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                    <p>
-                        <strong>
-                            Order Total: ${Number(order.total).toFixed(2)}
-                        </strong>
-                    </p>
-                    <hr />
-                </div>
-            ))
-        )}
-    </div>
-)}
-</section>
-{reviewing !== null && (
-    <CreateReview 
-        listingId={reviewing}
-        onClose={() => setReviewing(null)}
-        onSaved={(updated) => {
-            setMessage('Review submitted successfully.');
-            setReviewing(null);
-        }}
-    />
-)}
-</div>
-);
+            )}
+        </div>
+    );
 }
 
 export default AccountManagement;
