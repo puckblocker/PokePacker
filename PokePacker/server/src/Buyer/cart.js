@@ -248,7 +248,7 @@ router.post('/checkout', async (req, res) => {
         };
         
         // SEND SHIPPING INFO OVER WEB SOCKET
-        io.emit('new_oder_place', deliverInfo);
+        io.emit('new_oder_place', deliveryInfo);
 
         console.log("New order shipping info: ", deliveryInfo);
 

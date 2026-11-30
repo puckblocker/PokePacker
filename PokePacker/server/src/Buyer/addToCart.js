@@ -5,13 +5,25 @@ const router = express.Router();
 
 // CREATE USER POST ROUTE
 router.post(`/addToCart`, async (req, res) => {
-  const {itemID, quantity} = req.body;
+  const itemID = Number(req.body.itemID);
+  const quantity = Number(req.body.quantity);
   const accountID = req.user.id;
+
+  if (!Number.isInteger(itemID) || itemID < 1 || !Number.isInteger(quantity) || quanity < 1)
+  {
+    return res.status(400).json({message: "Invalid item ID or quanity input."});
+  }
 
   // INSERT NEW ITEM INTO CART DATABASE
   try {
     const result = await pool.query(
-      `INSERT INTO cart (account_id, listing_id, quantity)  VALUES ($1, $2, $3)`,  // $1 to combat sql injection
+      `INSERT INTO cart (account_id, listing_id, quantity) 
+      SELECT $1, id, $3
+      FROM listing
+      WHERE id = $2
+        AND status = 'active'
+        AND quantity >= $3 
+        RETURN *`,  // $1 to combat sql injection
       [accountID, itemID, quantity]
     );
     // SEND RESULTS TO FRONTEND

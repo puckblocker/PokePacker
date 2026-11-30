@@ -12,13 +12,51 @@ router.post('/createListing', verifyToken, uploadImage, async (req, res) => {
 
     if (req.user.type !== "seller")
     {
-        res.status(403).json({ error: "Sellers Only"}); // CHECK ERROR MESSAGE REQUIREMENTS
+        return res.status(403).json({ error: "Sellers Only"}); // CHECK ERROR MESSAGE REQUIREMENTS
     }
     const seller_id = req.user.id;
-    const {listing_name, quantity, condition, price, description} = req.body; //Check user story for what data is needed to create a listing.
+    //Check user story for what data is needed to create a listing.
+
+    const listing_name = typeof req.body?.listing_name === 'string'
+        ? req.body.listing_name.trim()
+        : '';
+    const quantity = Number(req.body.quantity);
+    const condition = typeof req.body?.condition === 'string'
+            ? req.body.condition.trim()
+            : '';
+    const price = Number(req.body.price);
+    const description = typeof req.body?.description === 'string'
+            ? req.body.description.trim()
+            : '';
     let image = null;
 
     const status = 'pending';
+
+    if(listing_name.length === 0 )
+    {
+        return res.status(400).json({message: 'Empty Listing Name'});
+    }
+
+    if(!Number.isInteger(quantity) || quantity < 1)
+    {
+        return res.status(400).json({message: 'Invalid quantity'});
+    }
+
+    const validCondition = ['moderate', 'mint', 'damaged']
+    if (condition.length === 0 || !validCondition.includes(condition) )
+    {
+        return res.status(400).json({message: 'Invalid condition'});
+    }
+
+    if(price < 0 || !Number.isFinite(price))
+    {
+        return res.status(400).json({message: 'Invalid price'});
+    }
+
+    if(description.length === 0)
+    {
+        return res.status(400).json({message: 'Empty description'});
+    }
 
         try {
             if (req.file) image = await saveListingImage(req.file);
