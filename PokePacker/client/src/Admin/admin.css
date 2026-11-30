@@ -1,0 +1,68 @@
+/* admin.css: only what is different on the admin pages.
+   Shared styles live in base.css (import it first). */
+
+.admin-navbar--start {
+  justify-content: flex-start;
+}
+
+.admin-page .empty-note {
+  margin: 0;
+}
+
+/* compact buttons so Approve / Reject fit in table rows */
+.admin-page button {
+  padding: 8px 14px;
+  font-size: 0.85rem;
+}
+
+/* ---------- Approve / Reject ---------- */
+.admin-page .btn-approve {
+  background: var(--ok);
+  border-color: var(--ok);
+}
+
+.admin-page .btn-approve:hover:not(:disabled) {
+  background: var(--ok-dark);
+  border-color: var(--ok-dark);
+}
+
+/* ---------- Tables ---------- */
+.admin-page td {
+  vertical-align: top;
+}
+
+.admin-page td.wrap {
+  min-width: 220px;
+  max-width: 380px;
+}
+
+.admin-page td.nowrap,
+.admin-page td.actions {
+  white-space: nowrap;
+}
+
+.admin-page td.actions > button {
+  margin-right: 6px;
+}
+
+/* ---------- Inline rejection form ---------- */
+.admin-page .reject-form {
+  display: grid;
+  gap: 8px;
+  min-width: 260px;
+  margin-top: 12px;
+  padding: 12px;
+  background: #fdf5f5;
+  border: 1px solid #f1c9ca;
+  border-radius: var(--radius);
+  white-space: normal;
+}
+
+.admin-page .reject-form label {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.admin-page .reject-form input[type="text"] {
+  width: 100%;
+}

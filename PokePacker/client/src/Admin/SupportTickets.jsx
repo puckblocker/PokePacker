@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import "./admin.css";
 
 function SupportTickets() {
     const [tickets, setTickets] = useState([]);
@@ -53,46 +54,67 @@ function SupportTickets() {
     }
 
     return (
-        <div>
-            <Link to="/admin/home">
-                <button>Back to Admin Home</button>
-            </Link>
-            <br />
-            <br />
+        <div className="admin-page">
+            <div className="admin-navbar admin-navbar--start">
+                <Link to="/admin/home">
+                    <button className="btn-secondary">Back to Admin Home</button>
+                </Link>
+            </div>
+
             <h1>Support Tickets</h1>
-            {error && <p style={{ color: "red" }}>{error}</p>}
-            {!error && tickets.length === 0 && <p>No support tickets available.</p>}
-            {tickets.length > 0 && (
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Ticket ID</th>
-                            <th>Username</th>
-                            <th>Subject</th>
-                            <th>Description</th>
-                            <th>Status</th>
-                            <th>Created At</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {tickets.map((ticket) => (
-                            <tr key={ticket.id}>
-                                <td>{ticket.id}</td>
-                                <td>{ticket.username}</td>
-                                <td>{ticket.subject}</td>
-                                <td>{ticket.description}</td>
-                                <td>{ticket.status}</td>
-                                <td>{new Date(ticket.created_at).toLocaleString()}</td>
-                                {ticket.status !== 'closed' &&
-                                    <td>
-                                        <button onClick={() => closeTickets(ticket.id)}>Close</button>
-                                    </td>
-                                }
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
-            )}
+
+            <section className="admin-section">
+                {error && <p className="notice notice-error" role="aleart">{error}</p>}
+                {!error && tickets.length === 0 && (
+                    <p className="empty-note">No support tickets available.</p>
+                )}
+
+                {tickets.length > 0 && (
+                    <div className="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Ticket ID</th>
+                                    <th>Username</th>
+                                    <th>Subject</th>
+                                    <th>Description</th>
+                                    <th>Status</th>
+                                    <th>Created At</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {tickets.map((ticket) => (
+                                    <tr key={ticket.id}>
+                                        <td>{ticket.id}</td>
+                                        <td>{ticket.username}</td>
+                                        <td>{ticket.subject}</td>
+                                        <td className="wrap">{ticket.description}</td>
+                                        <td>
+                                            <span className={`badge badge-${ticket.status}`}>
+                                                {ticket.status}
+                                            </span>
+                                        </td>
+                                        <td className="nowrap">
+                                            {new Date(ticket.created_at).toLocaleString()}
+                                        </td>
+
+                                        <td className="actions">
+                                            {ticket.status !== 'closed' && (
+                                                <button
+                                                    className="btn-secondary"
+                                                    onClick={() => closeTickets(ticket.id)}
+                                                >
+                                                    Close
+                                                </button>
+                                            )}
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                )}
+            </section>
         </div>
     );
 
