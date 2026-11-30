@@ -127,67 +127,84 @@ function ItemDetails() {
     }
 
   return (
-    <div>
+    <div className="buyer-page">
+      <div className="buyer-navbar">
+        {localStorage.getItem("packer_type") === 'buyer' && (
+          <Link to="/buyer/home">
+            <button>Back to Home</button>
+          </Link>
+        )}
 
-      {localStorage.getItem("packer_type") === 'buyer' && (
-        <Link to="/buyer/home">
-          <button>Back to Home</button>
-        </Link>
-      )}
-
-      {localStorage.getItem("packer_type") === 'seller' && (
-        <Link to="/seller/home">
-          <button>Back to Home</button>
-        </Link>
-      )}
+        {localStorage.getItem("packer_type") === 'seller' && (
+          <Link to="/seller/home">
+            <button>Back to Home</button>
+          </Link>
+        )}
+      </div>
 
       <h1> Item Details</h1>
+
       {item ? (
-        <div>
-          <h2>{item.listing_name}</h2>
-          <p>Price: ${item.price}</p>
-          <p>Condition: {item.condition}</p>
-          <p>Quantity: {item.quantity}</p>
-          <p>Item Description: {item.description}</p>
-          <img
-            src={`${import.meta.env.VITE_API_URL}/media${item.image}`}
-            alt={item.listing_name} width="100"
-            style={{ maxWidth: "200px" }}
-          />
+        <div className="item-detail">
+          {item.image && (
+            <img
+              className="item-image"
+              src={`${import.meta.env.VITE_API_URL}/media${item.image}`}
+              alt={item.listing_name}
+            />
+          )}
+          <div className="item-info">
+            <h2>{item.listing_name}</h2>
+            <p className="item-price">${item.price}</p>
+            <p className="item-meta"><strong>Condition:</strong> {item.condition}</p>
+            <p className="item-meta"><strong>In stock:</strong> {item.quantity}</p>
+            <p className="item-description">{item.description}</p>
+
+            <div className="purchase">
+              <label htmlFor="amount">Amount</label>
+              <input
+                id="amount"
+                type="number"
+                min="1"
+                value={itemAmount}
+                onChange={(event) => {
+                  setItemAmount(event.target.value);
+                  setMessage("");
+                }}
+              />
+              <button onClick={() => handleAddToCart(item.id)}>Add To Cart</button>
+              {message && <p className="cart-message" role="status">{message}</p>}
+            </div>
+          </div>
         </div>
       ) : (
-        <p>Loading Item Details...</p>
+        <p className="empty-note">Loading Item Details...</p>
       )}
-      <label htmlFor="amount">Amount: </label>
-      <input
-        id = "amount"
-        type="number"
-        value={itemAmount}
-        onChange={(event) => {
-          setItemAmount(event.target.value);
-          setMessage("");
-        }}
-      ></input>
-      {message}
-      <button onClick={() => handleAddToCart(item.id)}>Add To Cart</button>
 
       <h2>Reviews</h2>
       {reviews.length > 0 ? (
-        <ul>
+        <ul classsName="review-list">
           {reviews.map((review) => (
-            <li key={review.id}>
-              <strong>Reviewer:</strong> <strong>{review.username}</strong> <br />
-              <strong>Rating:</strong> {review.rating} <br />
-              <strong>Description:</strong> {review.description} <br />
+            <li className="review" key={review.id}>
+              <div className="review-head">
+                <strong>{review.username}</strong>
+                <span
+                  className="stars"
+                  role="img"
+                  aria-label={`${review.rating} out of 5 stars`}
+                >
+                  {"*".repeat(Number(review.rating))}
+                </span>
+              </div>
+              <p>{review.description}</p>
               {localStorage.getItem("packer_token") && (
                 <button onClick={() => deleteReview(review.id)}>Delete</button>
               )}
-
             </li>
           ))}
         </ul>
       ) : (
-        <p>No reviews yet.</p>
+        <p className="empty-note">No reviews yet.</p>
       )}
     </div>
   );

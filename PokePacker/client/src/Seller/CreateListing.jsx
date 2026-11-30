@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import './seller.css';
 
 function CreateListing() {
 
@@ -80,104 +81,126 @@ function CreateListing() {
 
 
     return (
-        <div>
+        <div className="seller-page">
+            <div className="form-wrap">
             <Link to="/seller/home">
-                <button>Back to Homepage</button>
+                <button type="button" className="btn-secondary">Back to Homepage</button>
             </Link>
-            <h1> Create a Listing! </h1>
+
+            <h1>Create a Listing!</h1>
+
             {/* CREATE LISTING INFO */}
-            <form onSubmit={sendListing}>
-                <label htmlFor="listing_name">Listing Name: </label>
-                <input
-                    id = "listing_name"
-                    name = "listing_name"
-                    type="text"
-                    value={form.listing_name}
-                    onChange={handleChange}
-                    required
-                />
-                <label htmlFor="description">Description: </label>
-                <textarea
-                    id = "description"
-                    name = "description"
-                    value={form.description}
-                    onChange={handleChange}
-                />
-                <label htmlFor="quantity">Quantity: </label>
-                <input
-                    id = "quantity"
-                    name = "quantity"
-                    min="1"
-                    step="1"
-                    type="number"
-                    value={form.quantity}
-                    onChange={handleChange}
-                    required
-                />
-                <label htmlFor="condition">Condition: </label>
-                {/*
-                <input
-                    id = "condition"
-                    name = "condition"
-                    type="text"
-                    value={form.condition}
-                    onChange={handleChange}
-                    required
-                />
-                */}
-                <select
-                        id = "condition"
-                        name = "condition"
-                        type="text"
-                        value={form.condition}
-                        onChange={handleChange}
-                        required
-                        >
-                        <option value="" disabled>Select condition</option>
-                        <option value="mint">Mint</option>
-                        <option value="moderate">Moderate</option>
-                        <option value="damaged">Damaged</option>
+                <form className="form-card listing-form" onSubmit={sendListing}>
+                    <div className="field">
+                        <label htmlFor="listing_name">Listing Name: </label>
+                        <input
+                            id = "listing_name"
+                            name = "listing_name"
+                            type="text"
+                            value={form.listing_name}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
 
-                </select>
+                    <div className="field">
+                        <label htmlFor="description">Description: </label>
+                        <textarea
+                            id = "description"
+                            name = "description"
+                            value={form.description}
+                            onChange={handleChange}
+                        />
+                    </div>
 
-                <label htmlFor="price">Price: </label>
-                <input
-                    id = "price"
-                    name = "price"
-                    type="number"
-                    min="0"
-                    step="0.01"
-                    value={form.price}
-                    onChange={handleChange}
-                    required
-                />
+                    <div className="field-row">
+                        <div className="field">
+                            <label htmlFor="quantity">Quantity: </label>
+                            <input
+                                id = "quantity"
+                                name = "quantity"
+                                min="1"
+                                step="1"
+                                type="number"
+                                value={form.quantity}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
 
-                <label htmlFor="image"> Listing Image: </label>
-                <input
-                    id="image"
-                    name="image"
-                    type="file"
-                    accept="image/jpeg,image/png,image/webp,image/gif"
-                    onChange={(event) => {
-                        setImageFile(event.target.files?.[0] ?? null);
-                    }}
-                />
-                {imageFile && (
-                    <p>Selected image: {imageFile.name}</p>
-                )}
+                    
+                    <div className="field">
+                        <label htmlFor="condition">Condition: </label>
+                        {/*
+                        <input
+                            id = "condition"
+                            name = "condition"
+                            type="text"
+                            value={form.condition}
+                            onChange={handleChange}
+                            required
+                        />
+                        */}
+                        <select
+                                id = "condition"
+                                name = "condition"
+                                type="text"
+                                value={form.condition}
+                                onChange={handleChange}
+                                required
+                                >
+                                <option value="" disabled>Select condition</option>
+                                <option value="mint">Mint</option>
+                                <option value="moderate">Moderate</option>
+                                <option value="damaged">Damaged</option>
 
-                {error && (
-                    <p role="alert" style={{ color: "red" }}>
-                        {error}
-                    </p>
-                )}
+                        </select>
+                        </div>
+                        
+                        <div className="field"></div>
+                        <label htmlFor="price">Price: </label>
+                        <input
+                            id = "price"
+                            name = "price"
+                            type="number"
+                            min="0"
+                            step="0.01"
+                            value={form.price}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
+                    
+                    <div className="field">
+                        <label htmlFor="image"> Listing Image: </label>
+                        <input
+                            id="image"
+                            name="image"
+                            type="file"
+                            accept="image/jpeg,image/png,image/webp,image/gif"
+                            onChange={(event) => {
+                                setImageFile(event.target.files?.[0] ?? null);
+                            }}
+                        />
+                        {imageFile && (
+                            <p>Selected image: {imageFile.name}</p>
+                        )}
+                    </div>
 
-                <button type="submit">Create Listing</button>
+                    {error && (
+                        <p role="alert" className="form-error">
+                            {error}
+                        </p>
+                    )}
 
-                <Link to="/seller/home">
-                    <button type="button">Back to Home</button>
-                </Link>
-            </form>
+                    <div className="form-actions">
+                        <button type="submit">Create Listing</button>
+                        <Link to="/seller/home">
+                            <button type="button">Back to Home</button>
+                        </Link>
+                    </div>
+                </form>
+            </div>
         </div>
     );
 }

@@ -53,42 +53,51 @@ function CreateAccount() {
   }
 
   return (
-    <div>
-      <h1> Create an Account! </h1>
-      <button type="button" onClick={() => navigate("/")}>
-        Back to Visitor Page
-      </button>
-<br />
-      {/* CREATE ACCOUNT INFO */}
-      {message && <p>{message}</p>}
-      {error && <p>{error}</p>}
-      <form onSubmit={handleUserForm}>
-        <label htmlFor="username">Username: </label>
-        <input
-          id="username"
-          type="text"
-          value={userName}
-          onChange={(event) => setUserName(event.target.value)}
-          required
-        />
-        <label htmlFor="email">Email: </label>
-        <input
-          id="email"
-          type="email"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          required
-        />
-        <label htmlFor="password">Password: </label>
-        <input
-          id="password"
-          type="password"
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-          required
-        />
-        <button type="submit">Create Account</button>
-      </form>
+    <div className="visitor-page">
+      <div className="card-frame">
+        <div className="card-inner">
+          <button type="button" className="btn-back" onClick={() => navigate("/")}>
+            Back to Visitor Page
+          </button>
+          <h1> Create an Account! </h1>
+          {/* CREATE ACCOUNT INFO */}
+          {message && <p className="form-success" role="status">{message}</p>}
+          {error && <p className="form-error" role="alert">{error}</p>}
+          <form className="auth-form" onSubmit={handleUserForm}>
+            <div className="field">
+              <label htmlFor="username">Username: </label>
+              <input
+                id="username"
+                type="text"
+                value={userName}
+                onChange={(event) => setUserName(event.target.value)}
+                required
+              />
+            </div>
+            <div className="field">
+              <label htmlFor="email">Email: </label>
+              <input
+                id="email"
+                type="email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                required
+              />
+            </div>
+            <div className="field">
+              <label htmlFor="password">Password: </label>
+              <input
+                id="password"
+                type="password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                required
+              />
+            </div>
+            <button type="submit" className="btn-primary">Create Account</button>
+          </form>
+        </div>
+      </div>
     </div>
   );
 }

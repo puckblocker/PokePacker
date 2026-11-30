@@ -1,4 +1,5 @@
 import { useState } from "react";
+import './seller.css';
 
 function EditListing({ listing, onClose, onSaved }) {
 
@@ -63,24 +64,31 @@ function EditListing({ listing, onClose, onSaved }) {
         }
     }
     return (
-        <div
-            onClick={onClose}
-        >
+        <div className="modal-backdrop" onClick={onClose}>
             <div
+                className="form-card modal-card"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="edit-listing-title"
                 onClick={(event) => event.stopPropagation()}
-                >
-                    <h1> Edit Listing2! </h1>
-                    {/* CREATE LISTING INFO */}
-                    <form onSubmit={saveListing}>
+            >
+                <h1 id="edit-listing-title"> Edit Listing! </h1>
+                    
+                {/* EDIT LISTING INFO */}
+                <form onSubmit={saveListing}>
+                    <div className="field">
                         <label htmlFor="listing_name">Listing Name: </label>
                         <input
-                        id = "listing_name"
-                        name = "listing_name"
-                        type="text"
-                        value={form.listing_name}
-                        onChange={handleChange}
-                        required
+                            id = "listing_name"
+                            name = "listing_name"
+                            type="text"
+                            value={form.listing_name}
+                            onChange={handleChange}
+                            required
                         />
+                    </div>
+
+                    <div className="field">
                         <label htmlFor="description">Description: </label>
                         <textarea
                             id = "description"
@@ -88,51 +96,51 @@ function EditListing({ listing, onClose, onSaved }) {
                             value={form.description}
                             onChange={handleChange}
                         />
-                        <label htmlFor="quantity">Quantity: </label>
-                        <input
-                            id = "quantity"
-                            name = "quantity"
-                            type="number"
-                            value={form.quantity}
-                            onChange={handleChange}
-                            required
-                        />
-                        <label htmlFor="condition">Condition: </label>
-                        {/*
-                        <input
-                            id = "condition"
-                            name = "condition"
-                            type="text"
-                            value={form.condition}
-                            onChange={handleChange}
-                            required
-                        />
-                        */}
-                        <select
+                    </div>
+                    
+                    <div className="field-row">
+                        <div className="field">
+                            <label htmlFor="quantity">Quantity: </label>
+                            <input
+                                id = "quantity"
+                                name = "quantity"
+                                type="number"
+                                value={form.quantity}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
+
+                        <div className="field">
+                            <label htmlFor="condition">Condition: </label>
+                            <select
                                 id = "condition"
                                 name = "condition"
                                 type="text"
                                 value={form.condition}
                                 onChange={handleChange}
                                 required
-                                >
-                                    <option value="" disabled>Select Condition</option>
-                                    <option value="mint">Mint</option>
-                                    <option value="moderate">Moderate</option>
-                                    <option value="damaged">Damaged</option>
+                            >
+                                <option value="" disabled>Select Condition</option>
+                                <option value="mint">Mint</option>
+                                <option value="moderate">Moderate</option>
+                                <option value="damaged">Damaged</option>
+                            </select>
+                        </div>
+                        <div className="field">
+                            <label htmlFor="price">Price: </label>
+                            <input
+                                id = "price"
+                                name = "price"
+                                type="number"
+                                value={form.price}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
+                    </div>
 
-                        </select>
-
-                        <label htmlFor="price">Price: </label>
-                        <input
-                            id = "price"
-                            name = "price"
-                            type="number"
-                            value={form.price}
-                            onChange={handleChange}
-                            required
-                        />
-
+                    <div className="field">
                         <label htmlFor="image"> Listing Image: </label>
                         <input
                             id="image"
@@ -146,18 +154,21 @@ function EditListing({ listing, onClose, onSaved }) {
                         {imageFile && (
                             <p>Selected image: {imageFile.name}</p>
                         )}
+                    </div>
 
-                        {error && (
-                            <p role="alert" style={{ color: "red" }}>
-                                {error}
-                            </p>
-                        )}
+                    {error && (
+                        <p role="alert" className="form-error">
+                            {error}
+                        </p>
+                    )}
 
+                    <div className="form-actions">
                         <button type="submit">Save Changes</button>
-                        <button type="button" onClick={onClose}>Cancel</button>
-                    </form>
-                </div>
+                        <button type="button" className="btn-secondary" onClick={onClose}>Cancel</button>
+                    </div>
+                </form>
             </div>
+        </div>
     );
 }
 
