@@ -14,7 +14,6 @@
   margin-bottom: 16px;
 }
 
-/* ---------- Purchase history ---------- */
 .account-page .order {
   padding: 16px;
   background: var(--ground);
@@ -53,7 +52,6 @@
   font-weight: 700;
 }
 
-/* ---------- Create ticket ---------- */
 .account-page .ticket-form {
   max-width: 640px;
 }
@@ -62,7 +60,6 @@
   min-height: 160px;
 }
 
-/* ---------- Review dialog (rendered inside Account Management) ---------- */
 .account-page .modal-card {
   max-width: 480px;
 }
