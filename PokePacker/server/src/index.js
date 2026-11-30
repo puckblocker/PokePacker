@@ -30,6 +30,8 @@ import createTicketHandler from './createTicket.js';
 import showTicketHandler from './admin/showTickets.js'
 import closeTicketHandler from './admin/closeTickets.js'
 
+import userMessagesHandler from './userMessages.js';
+
 import sellerRequestRouter from './Buyer/sellerRequest.js';
 
 import { MEDIA_URL, MEDIA_ROOT } from '../config/config.js';
@@ -70,6 +72,8 @@ app.use('/api', deleteReviewHandler);
 app.use('/api', createTicketHandler);
 app.use('/api', closeTicketHandler);
 app.use('/api', showTicketHandler);
+
+app.use('/api', userMessagesHandler);
 
 app.use('/api', verifyToken, verifyRole('buyer'), addToCart);
 app.use('/api', verifyToken, verifyRole('buyer'), cartRouter);

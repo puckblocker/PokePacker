@@ -9,10 +9,15 @@ const router = express.Router();
 router.delete('/deleteReview', verifyToken, async (req, res) => {
     if (req.user.type !== "buyer")
     {
-        res.status(403).json({ error: "Buyers Only" });
+        return res.status(403).json({ error: "Buyers Only" });
     }
 
-    const { reviewId } = req.body;
+    const reviewId = Number(req.body);
+
+    if (!Number.isInteger(reviewerId) || id < 1)
+    {
+        return res.status(400).json({message: 'Invalid Reviewer ID'});
+    }
 
     try {
         const result = await pool.query(

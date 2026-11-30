@@ -139,20 +139,20 @@ function AccountManagement() {
         <div className="account-page">
             <div className="account-navbar navbar-start">
                 {localStorage.getItem('packer_type') === "seller" && (
-                    <Link to="/seller/home">
-                        <button className="btn-secondary">Back to Home</button>
-                    </Link>
-                )}
-
-                {localStorage.getItem('packer_type') === "buyer" && (
-                    <Link to="/buyer/home">
-                        <button className="btn-secondary">Back to Home</button>
-                    </Link>
-                )}
-
-                {localStorage.getItem('packer_type') === "seller" && (
                     <Link to="/seller/create-ticket">
-                        <button className="btn-secondary">Support Ticket</button>
+                        <button>Support Ticket</button>
+                    </Link>
+                )}
+                        
+                {localStorage.getItem("packer_type") === 'seller' && (
+                    <Link to="/seller/home">
+                        <button>Back to Home</button>
+                    </Link>
+                )}
+
+                {localStorage.getItem("packer_type") === 'seller' && (
+                    <Link to="/seller/messages">
+                        <button>View Admin Messages</button>
                     </Link>
                 )}
 
@@ -161,6 +161,19 @@ function AccountManagement() {
                         <button className="btn-secondary">Support Ticket</button>
                     </Link>
                 )}
+            
+
+                {localStorage.getItem("packer_type") === 'buyer' && (
+                    <Link to="/buyer/home">
+                        <button>Back to Home</button>
+                    </Link>
+                )}
+
+                {localStorage.getItem("packer_type") === 'buyer' && (
+                    <Link to="/buyer/messages">
+                        <button>View Admin Messages</button>
+                    </Link>
+                )}   
             </div>
 
             <h1>Account Management</h1>
