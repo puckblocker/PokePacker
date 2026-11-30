@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import './visitor.css';
 
 function VisitorHome() {
   const [time, setTime] = useState({});
@@ -52,14 +53,20 @@ function VisitorHome() {
   }, []);
 
   return (
-    <div>
-      <h1> Welcome to PokéPacker! (Visitor) </h1>
-      <Link to="/visitor/register">
-        <button>Create Account</button>
-      </Link>
-      <Link to="/visitor/login">
-        <button>Login</button>
-      </Link>
+    <div className="visitor-page">
+      <div className="card-frame">
+        <div className="card-inner">
+          <h1> Welcome to PokéPacker!</h1>
+          <div className="actions">
+            <Link to="/visitor/register">
+              <button className="btn-primary">Create Account</button>
+            </Link>
+            <Link to="/visitor/login">
+              <button className="btn-secondary">Login</button>
+            </Link>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

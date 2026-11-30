@@ -69,32 +69,46 @@ function Login() {
   }
 
   return (
-    <div>
-      <h1> Login Page </h1>
-      <button type="button" onClick={() => navigate("/")}>
-        Back to Visitor Page
-      </button>
-      {/* CREATE ACCOUNT INFO */}
-      <form onSubmit={handleLoginForm}>
-        <label htmlFor="username">Username: </label>
-        <input
-          id="username"
-          type="text"
-          value={userName}
-          onChange={(event) => setUserName(event.target.value)}
-          required
-        ></input>
-        <label htmlFor="password">Password: </label>
-        <input
-          id="password"
-          type="password"
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-          required
-        ></input>
-        <button type="submit">Login</button>
-        {error && <p style={{ color: "red" }}>{error}</p>}
-      </form>
+    <div className="visitor-page">
+      <div className="card-frame">
+        <div className="card-inner">
+          <button type="button" className="btn-back" onClick={() => navigate("/")}>
+            Back to Visitor Page
+          </button>
+          <h1> Login Page </h1>
+          {/* LOGIN INFO */}
+          <form className="auth-form" onSubmit={handleLoginForm}>
+            <div className="field">
+              <label htmlFor="username">Username: </label>
+              <input
+                id="username"
+                type="text"
+                value={userName}
+                onChange={(event) => setUserName(event.target.value)}
+                required
+              ></input>
+            </div>
+            <div className="field">
+              <label htmlFor="password">Password: </label>
+              <input
+                id="password"
+                type="password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                required
+              ></input>
+            </div>
+            {error && (
+              <p className="form-error" role="alert">
+                {error}
+              </p>
+            )}
+            <button type="submit" className="btn-primary">
+              Login
+            </button>
+          </form>
+        </div>
+      </div>
     </div>
   );
 }
