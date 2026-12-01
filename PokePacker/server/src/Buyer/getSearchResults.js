@@ -10,7 +10,7 @@ router.get(`/search`, async (req, res) => {
   // CHECK QUERY AGAINST LISTING NAMES
   try {
     const result = await pool.query(
-      `SELECT * FROM listing WHERE listing_name LIKE $1`,  // $1 to combat sql injection
+      `SELECT * FROM listing WHERE listing_name LIKE $1 AND quantity > 0`,  // $1 to combat sql injection
       [`%${query}%`]
     );
 
