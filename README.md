@@ -16,7 +16,13 @@ The Information:\
 The diagrams contain information that illustrate our user stories. There are activity diagrams, state diagrams, sequence diagrams, component diagrams, an architecture diagram, and use case diagrams. The user stories were also used to create our GitHub issues. The GitHub issues set up a list of task that we need to finish as we continue to work on the project.
 
 **Sprint 3:**\
-The Work: \
+The Work: 
+Development started to really pick up here. Nathalie worked on images and the database. Madison worked on Admin set up. Seth worked on web socket development and buyer functionality. Brayden worked on seller functionality. By the end, _most_ of the base features were implemented and completed.
 
+**Sprint 4:**\
+The Work:
+Features were completed and the team began work on additional features. Testing was also conducted in this sprint. Everything was mostly done at this point.
 
-The Information:\
+**Sprint 5:**\
+The Work:
+Nathalie conducted the CSS while everyone else worked on bug fixes and any other smaller development problems. We also spent time preparing for our presentation and making sure our project was ready for demonstration. 
