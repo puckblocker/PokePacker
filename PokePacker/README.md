@@ -32,16 +32,22 @@ npm run dev
 
 | Username | Password | Account Type|
 | --- | --- | --- |
-| admin_poke | Test123! | admin|
-| seller_mads| Testmads! | seller|
-| seller_nath | Testnathalie! | seller |
-| seller_bray | Testbrayden! | seller |
-| seller_seth | Testseth! | seller (pending) |
-| seller_snorlax | Testsnorlax! | seller (denied) |
-| charizardfan1 | Testcharizard! | buyer |
-| iluvpikachu | Testpikachu! | buyer |
-| eeveeiscute| Testeevee! | buyer (pending)|
-| mewtwoisbest | Testmewtoo! | buyer (banned)|
+| admin_poke | demopassword | admin|
+| seller_mads| demopassword | seller|
+| seller_nath | demopassword | seller |
+| seller_bray | demopassword | seller |
+| seller_seth | demopassword | seller (pending) |
+| seller_snorlax | demopassword | seller (denied) |
+| charizardfan1 | demopassword | buyer |
+| iluvpikachu | demopassword | buyer |
+| eeveeiscute| demopassword | buyer (pending)|
+| mewtwoisbest | demopassword | buyer (banned)|
+
+| BidoofGirl | Bidoofie | seller |
+| PokeX | Pokeball | seller |
+| OmegaDiamond | shinydude | seller |
+| BunnyBun | bunnygirl | seller |
+| RaidBoss | bigbossdude | seller |
 
 ## How to Run Test Files
 1. Nagivate to client folder
