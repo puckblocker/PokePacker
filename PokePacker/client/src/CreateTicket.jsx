@@ -86,7 +86,7 @@ function CreateTicket() {
                 </div>
 
                 <div>
-                    <label htmlFor="description">Description</label>
+                    <label htmlFor="description"></label>
                     <strong>Description:</strong> <br />
                     <textarea
                         id="description"
