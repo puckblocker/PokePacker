@@ -59,3 +59,7 @@
 .admin-page .reject-form input[type="text"] {
   width: 100%;
 }
+
+.admin-page .modal-card {
+  max-width: 480px;
+}
