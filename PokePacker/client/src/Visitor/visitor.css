@@ -1,0 +1,134 @@
+.visitor-page {
+  --focus-ring: #1f6feb;
+  --frame-light: #f7d450;
+  --frame-dark: #d9a20f;
+
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+
+/*  The card  */
+.visitor-page .card-frame {
+  width: 100%;
+  max-width: 440px;
+  padding: 10px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, var(--frame-light), var(--frame-dark));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 14px 32px -14px rgba(23, 32, 58, 0.45);
+}
+
+.visitor-page .card-inner {
+  padding: 32px 28px;
+  border-radius: 9px;
+  border: 2px solid var(--frame-dark);
+  background: var(--paper);
+}
+
+.visitor-page h1 {
+  margin: 0 0 24px;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 5vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/*  Buttons (full-width, a little roomier than the app pages)  */
+.visitor-page button {
+  padding: 12px 18px;
+  border-radius: 8px;
+  font: 600 1rem/normal var(--font-body);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.1s ease;
+}
+
+.visitor-page .btn-primary,
+.visitor-page .btn-secondary {
+  width: 100%;
+}
+
+.visitor-page .btn-primary:active,
+.visitor-page .btn-secondary:active {
+  transform: translateY(1px);
+}
+
+.visitor-page .btn-back {
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.visitor-page .btn-back:hover {
+  color: var(--ink);
+}
+
+.visitor-page :is(button, .actions a):focus-visible {
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/*  Visitor home  */
+.visitor-page .actions {
+  display: grid;
+  gap: 12px;
+}
+
+.visitor-page .actions a {
+  display: block;
+  text-decoration: none;
+}
+
+/*  Forms (login + create account)  */
+.visitor-page .auth-form {
+  display: grid;
+  gap: 18px;
+}
+
+.visitor-page .field label {
+  font-weight: 600;
+}
+
+.visitor-page .field input {
+  padding: 12px 14px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  transition: border-color 0.15s ease;
+}
+
+.visitor-page .field input:hover {
+  border-color: #9fb0cc;
+}
+
+.visitor-page .field input:focus {
+  border-color: var(--focus-ring);
+  outline: 3px solid rgba(31, 111, 235, 0.25);
+  outline-offset: 0;
+}
+
+.visitor-page .auth-form .form-error {
+  margin: 0;
+}
+
+/*  Small screens  */
+@media (max-width: 420px) {
+  .visitor-page .card-inner {
+    padding: 24px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visitor-page * {
+    transition: none !important;
+  }
+}
