@@ -53,48 +53,35 @@ function SendMessage({ticketUser, onClose, onSaved}) {
     }
 
     return (
-      <div
-
-            style={{
-                position: "fixed",
-                inset: 0,
-                backgroundColor: "rgba(0, 0, 0, 0.5)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-            }}
-                
-            onClick={onClose}
-        >
+      <div className="modal-backdrop" onClick={onClose}>
             <div
-                style={{
-                    backgroundColor: "white",
-                    padding: "1rem",
-                    minWidth: "300px",
-                    borderRadius: "8px",
-                }}
+                className="modal-card"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="send-message-title"
                 onClick={(event) => event.stopPropagation()}
-                >
-                    <h1> Send Message </h1>
-                    {/* MESSAGE FORM */}
-                    <form onSubmit={saveMessage}>
-                        <div>
-                            <label> Description: </label>
-                            <textarea
-                                id="description"
-                                name="description"
-                                value={form.description}
-                                onChange={handleChange}
-                                maxLength="300"
-                                required
-                            />
-                        </div>
-                        {error && <p>{error}</p>}
-                        
+            >
+                <h1 id="send-message-title"> Send Message </h1>
+                {/* MESSAGE FORM */}
+                <form className="listing-form" onSubmit={saveMessage}>
+                    <div className="field">
+                        <label htmlFor='description'> Description: </label>
+                        <textarea
+                            id="description"
+                            name="description"
+                            value={form.description}
+                            onChange={handleChange}
+                            maxLength="300"
+                            required
+                        />
+                    </div>
+                    {error && <p role="alert" className='form-error'>{error}</p>}
+                    <div className="form-actions">
                         <button type="submit">Send Message</button>
-                        <button type="button" onClick={onClose}>Cancel</button>
-                    </form>
-                </div>
+                        <button type="button" className="btn-secondary" onClick={onClose}>Cancel</button>
+                    </div>
+                </form>
+             </div>
         </div>  
     );
 }

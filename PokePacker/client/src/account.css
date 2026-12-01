@@ -14,7 +14,6 @@
   margin-bottom: 16px;
 }
 
-/* ---------- Purchase history ---------- */
 .account-page .order {
   padding: 16px;
   background: var(--ground);
@@ -53,7 +52,6 @@
   font-weight: 700;
 }
 
-/* ---------- Create ticket ---------- */
 .account-page .ticket-form {
   max-width: 640px;
 }
@@ -62,7 +60,40 @@
   min-height: 160px;
 }
 
-/* ---------- Review dialog (rendered inside Account Management) ---------- */
 .account-page .modal-card {
   max-width: 480px;
+}
+
+.account-page .message-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.account-page .message {
+  padding: 16px;
+  background: var(--ground);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.account-page .message-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.account-page .message-date {
+  margin-left: auto;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+.account-page .message p {
+  max-width: none;
+  margin: 8px 0 0;
+  white-space: pre-wrap;
 }

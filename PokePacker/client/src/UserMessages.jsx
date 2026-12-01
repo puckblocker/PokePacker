@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import "./account.css";
+
 
 function UserMessages() {
     const [messages, setMessages] = useState([]);
@@ -27,44 +29,43 @@ function UserMessages() {
     }
 
     return (
-        <div>
-
-            <section>
+        <div className="account-page">
+            <div className="account-navbar navbar-start">
                 {localStorage.getItem("packer_type") === 'seller' && (
                     <Link to="/seller/account">
-                        <button>Back</button>
+                        <button className="btn-secondary">Back</button>
                     </Link>
                 )}
 
                 {localStorage.getItem("packer_type") === 'buyer' && (
                     <Link to="/buyer/account">
-                        <button>Back</button>
+                        <button className="btn-seconday">Back</button>
                     </Link>
                 )}
-            </section>
+            </div>
+            
             <h1>Admin Messages</h1>
+
             <section>
-                {error && <p style={{ color: "red" }}>{error}</p>}
-                {!error && messages.length === 0 && <p>No messages available.</p>}
+                {error && <p className="notice notice-error">{error}</p>}
+                {!error && messages.length === 0 && (
+                    <p className="empty-note">No messages available.</p>)}
+                
                 {messages.length > 0 && (
-                    
-                        <div>
-                            {messages.map((message) => (
-                                <p 
-                                key={message.id} 
-                                style={{
-                                    backgroundColor: "rgb(210, 207, 207)",
-                                    padding: "0.5rem",
-                                    minWidth: "150px",
-                                    borderRadius: "2px",
-                                }}>
-                                    <strong>Date: </strong> {new Date(message.created_at).toLocaleString()}<br />
-                                    <strong>Name: </strong> {message.username}<br />
-                                    <strong>Account Type: </strong> {message.type}<br />
-                                    <strong>Message: </strong> <br /> {message.description}
-                                </p>
-                            ))}
-                        </div>
+                    <ul className="message-list">
+                        {messages.map((message) => (
+                            <li className="message" key={message.id}>
+                            <div className="message-head">
+                                <strong>{message.username}</strong>
+                                <span className="badge">{message.type}</span>
+                                <time className="message-date">
+                                    {new Date(message.created_at).toLocaleString()}
+                                </time>
+                            </div>
+                            <p>{message.description}</p>
+                        </li>
+                        ))}
+                    </ul>
                 )}
             </section>
         </div>

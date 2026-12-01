@@ -20,6 +20,13 @@
   --font-body: "DM Sans", "Segoe UI", system-ui, sans-serif;
 }
 
+body {
+  background-color: var(--ground);
+  background-image: url("/background.svg");
+  background-size: 80px;
+  background-repeat: repeat;
+}
+
 body:has(:is(.seller-page, .buyer-page, .admin-page, .account-page, .visitor-page)) {
   margin: 0;
 }
@@ -27,10 +34,6 @@ body:has(:is(.seller-page, .buyer-page, .admin-page, .account-page, .visitor-pag
 :is(.seller-page, .buyer-page, .admin-page, .account-page, .visitor-page) {
   box-sizing: border-box;
   min-height: 100vh;
-  background: var(--ground);
-  background-image: url("background.svg");
-  background-size: 80px;
-  background-repeat: repeat;
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 1rem;
