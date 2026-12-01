@@ -15,7 +15,7 @@ export const MEDIA_ROOT = path.resolve(
     path.join(SERVER_DIR, 'media'),
 );
 
-export const LISTING_IMG_DIR = 'listings';
+export const LISTING_IMG_DIR = '/listings';
 export const USER_UPLOAD_DIR = 'user-uploads';
 
 // Upload filesize cap: default 5 MB
