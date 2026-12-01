@@ -203,7 +203,7 @@ router.post('/checkout', async (req, res) => {
         const orderResult = await client.query(
             //CREATES ORDER RECORD AND GETS ITS ID
             `INSERT INTO orders (account_id, status)
-             VALUES ($1, 'pending')
+             VALUES ($1, 'paid')
              RETURNING id, created_at`,
             [userId]
         );

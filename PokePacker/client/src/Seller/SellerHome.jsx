@@ -50,7 +50,7 @@ useEffect(() => {
         const token = localStorage.getItem("packer_token");
         try {
             const response = await fetch(
-                `${import.meta.env.VITE_API_URL}/seller/refund-requests`,
+                `${import.meta.env.VITE_API_URL}/api/seller/refund-requests`,
                 {
                 headers: {
                 Authorization: `Bearer ${token}`

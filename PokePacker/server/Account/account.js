@@ -54,6 +54,7 @@ router.patch('/account/username', verifyToken, async (req, res) => {
     }
 });
 
+
 //CHANGES PASSWORD FOR USER
 router.patch('/account/password', verifyToken, async (req, res) => {
     const { currentPassword, newPassword } = req.body;
